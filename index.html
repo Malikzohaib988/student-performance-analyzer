@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Performance Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>🎓 Student Performance Analyzer</h1>
+    <p>Predict Math scores using a Linear Regression model trained on 1,000 student records.</p>
+  </header>
+
+  <!-- Dashboard Stats -->
+  <section class="stats-section">
+    <div class="stat-card">
+      <span class="stat-value" id="stat-total">1,000</span>
+      <span class="stat-label">Total Students</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-avg-math">66.1</span>
+      <span class="stat-label">Avg Math Score</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-avg-reading">69.2</span>
+      <span class="stat-label">Avg Reading Score</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-avg-writing">68.1</span>
+      <span class="stat-label">Avg Writing Score</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-high">100</span>
+      <span class="stat-label">Highest Math</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-low">0</span>
+      <span class="stat-label">Lowest Math</span>
+    </div>
+  </section>
+
+  <div class="main-grid">
+
+    <!-- Predictor Panel -->
+    <section class="panel predict-panel">
+      <h2>📊 Predict Math Score</h2>
+      <p class="panel-desc">Enter Reading and Writing scores to estimate the Math score.</p>
+
+      <label for="reading">Reading Score (0–100)</label>
+      <input id="reading" type="number" min="0" max="100" step="1" placeholder="e.g. 72">
+
+      <label for="writing">Writing Score (0–100)</label>
+      <input id="writing" type="number" min="0" max="100" step="1" placeholder="e.g. 68">
+
+      <button id="predict-btn">🔮 Predict</button>
+      <button id="clear-btn" class="btn-secondary">✖ Clear</button>
+
+      <div id="error-box" class="error-box hidden" role="alert"></div>
+
+      <div id="result-box" class="result-box hidden" role="status">
+        <div class="result-score" id="result-score"></div>
+        <div class="result-band" id="result-band"></div>
+        <div class="result-formula" id="result-formula"></div>
+      </div>
+    </section>
+
+    <!-- Performance Bands -->
+    <section class="panel bands-panel">
+      <h2>🏷️ Performance Bands</h2>
+      <p class="panel-desc">How scores map to categories used by this model.</p>
+      <div class="bands-list" id="bands-list"></div>
+
+      <h2 style="margin-top:28px">📐 Model Info</h2>
+      <div class="model-info" id="model-info"></div>
+    </section>
+
+  </div>
+
+  <!-- Charts -->
+  <div class="charts-grid">
+    <section class="panel chart-panel">
+      <h2>📈 Average Scores Comparison</h2>
+      <canvas id="avg-chart"></canvas>
+    </section>
+    <section class="panel chart-panel">
+      <h2>🎯 Performance Band Distribution</h2>
+      <canvas id="band-chart"></canvas>
+    </section>
+  </div>
+
+  <footer>
+    <p>Model trained on <a href="https://www.kaggle.com/datasets/spscientist/students-performance-in-exams" target="_blank">Kaggle — Students Performance in Exams</a> &nbsp;|&nbsp; Educational use only</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

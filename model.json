@@ -1,0 +1,50 @@
+{
+    "model_type": "linear_regression",
+    "model_name": "Student Performance Analyzer",
+    "version": 1,
+    "target": "math score",
+    "features": [
+        "reading score",
+        "writing score"
+    ],
+    "coefficients": [
+        0.5755599740328438,
+        0.27176145521140394
+    ],
+    "intercept": 7.85940588782988,
+    "evaluation": {
+        "MAE": 7.351308782530512,
+        "RMSE": 8.788798451027851,
+        "R2": 0.6825697127424626
+    },
+    "dashboard_stats": {
+        "total_students": 1000,
+        "average_math": 66.089,
+        "average_reading": 69.169,
+        "average_writing": 68.054,
+        "highest_math": 100,
+        "lowest_math": 0
+    },
+    "performance_bands": [
+        {
+            "min": 0,
+            "max": 39,
+            "label": "Needs Improvement"
+        },
+        {
+            "min": 40,
+            "max": 59,
+            "label": "Average"
+        },
+        {
+            "min": 60,
+            "max": 79,
+            "label": "Good"
+        },
+        {
+            "min": 80,
+            "max": 100,
+            "label": "Excellent"
+        }
+    ]
+}
